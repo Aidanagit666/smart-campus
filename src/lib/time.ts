@@ -18,17 +18,16 @@ export function minutesToTime(min: number): string {
 }
 
 export function timeToMinutes(time: string): number {
-  const parts = time.split(':');
-  if (parts.length < 2) return NaN;
-  const h = Number(parts[0]);
-  const m = Number(parts[1]);
-  if (Number.isNaN(h) || Number.isNaN(m)) return NaN;
+  if (!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(time) && time !== '24:00') {
+    return NaN;
+  }
+  const [h, m] = time.split(':').map(Number);
   return h * 60 + m;
 }
 
 export function minutesToLabel(min: number): string {
   const clamped = clampToDay(min);
-  const h = Math.floor(clamped / 60);
+  const h = Math.floor(clamped / 60) % 24;
   const m = clamped % 60;
   const period = h < 12 ? 'AM' : 'PM';
   const displayH = h === 0 ? 12 : h > 12 ? h - 12 : h;
@@ -62,6 +61,13 @@ export interface QuickSetTimes {
 
 // Returns null when the interval would end after midnight, which cannot be expressed as a valid time input.
 export function quickSetTimes(currentMinutes: number, offsetMin: number): QuickSetTimes | null {
+  if (!Number.isInteger(currentMinutes) ||
+      currentMinutes < 0 ||
+      currentMinutes >= MINUTES_PER_DAY ||
+      !Number.isInteger(offsetMin) ||
+      offsetMin < 0) {
+    return null;
+  }
   const start =
     (Math.floor(currentMinutes / QUICK_SET_STEP_MIN) + 1) * QUICK_SET_STEP_MIN + offsetMin;
   const end = start + QUICK_SET_DURATION_MIN;

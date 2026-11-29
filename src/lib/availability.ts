@@ -15,7 +15,7 @@ export interface IntervalDetails extends IntervalValidation {
 }
 
 function validateInterval(start: number, end: number): IntervalValidation {
-  const isNumeric = !Number.isNaN(start) && !Number.isNaN(end);
+  const isNumeric = Number.isInteger(start) && Number.isInteger(end);
   const startNotBeforeEnd = isNumeric && start >= end;
   const outsideDay = isNumeric && (start < 0 || end > MINUTES_PER_DAY);
   return {
@@ -58,8 +58,18 @@ export function checkAvailability(
     );
   }
 
+  const validCurrentTime =
+    Number.isInteger(currentTime) &&
+    currentTime >= 0 &&
+    currentTime < MINUTES_PER_DAY;
+
+  if (!validCurrentTime) {
+    reasons.push('invalid-interval');
+    messages.push('Enter a valid current time between 00:00 and 23:59.');
+  }
+
   const startAfterNow = start > currentTime;
-  if (validRange && !startAfterNow) {
+  if (validRange && validCurrentTime && !startAfterNow) {
     reasons.push('start-before-now');
     messages.push(
       `Start time must be after the current time (${minutesToLabel(currentTime)}).`,
