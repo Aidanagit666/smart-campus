@@ -21,3 +21,10 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Environment files and test coverage
+.env.*
+!.env.example
+coverage/
+*.pem
+*.key
