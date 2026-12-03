@@ -1,5 +1,5 @@
 import type { Booking, CheckResult, RejectReason, Room } from '@/types';
-import { MINUTES_PER_DAY, durationLabel, minutesToLabel } from '@/lib/time';
+import { MINUTES_PER_DAY, minutesToLabel } from '@/lib/time';
 
 export const MAX_BOOKING_MINUTES = 120;
 
@@ -80,7 +80,7 @@ export function checkAvailability(
   if (validRange && interval.durationOverLimit) {
     reasons.push('too-long');
     messages.push(
-      `The requested duration is ${durationLabel(end - start)}, which exceeds the 120-minute maximum.`,
+      `Booking duration cannot exceed ${MAX_BOOKING_MINUTES} minutes. You requested ${end - start} minutes. Please shorten your booking.`,
     );
   }
 
