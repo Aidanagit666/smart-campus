@@ -129,7 +129,7 @@ describe('AC6: feedback messages are present and descriptive', () => {
   it('explains a duration over the limit', () => {
     const result = checkAvailability(openRoom, 600, 721, NOW);
     expect(result.messages).toEqual([
-      'The requested duration is 2 hr 1 min, which exceeds the 120-minute maximum.',
+      'Booking duration cannot exceed 120 minutes. You requested 121 minutes. Please shorten your booking.',
     ]);
   });
 
@@ -207,3 +207,21 @@ describe('F5 scope: only the selected room bookings are checked', () => {
   });
 });
 
+
+describe('Practice 14: duration feedback regression', () => {
+  it('accepts a valid 119-minute booking', () => {
+    const result = checkAvailability(openRoom, 600, 719, NOW);
+    expect(result.available).toBe(true);
+    expect(result.reasons).toEqual([]);
+    expect(result.messages).toEqual([]);
+  });
+
+  it('reports the actual duration for a 122-minute booking', () => {
+    const result = checkAvailability(openRoom, 600, 722, NOW);
+    expect(result.available).toBe(false);
+    expect(result.reasons).toEqual(['too-long']);
+    expect(result.messages).toEqual([
+      'Booking duration cannot exceed 120 minutes. You requested 122 minutes. Please shorten your booking.',
+    ]);
+  });
+});
