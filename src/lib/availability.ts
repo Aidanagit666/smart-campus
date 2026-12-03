@@ -80,7 +80,7 @@ export function checkAvailability(
   if (validRange && interval.durationOverLimit) {
     reasons.push('too-long');
     messages.push(
-      `Booking duration cannot exceed ${MAX_BOOKING_MINUTES} minutes. You requested ${end - start} minutes. Please shorten your booking.`,
+      `Booking duration cannot exceed ${MAX_BOOKING_MINUTES} minutes. You requested ${interval.duration} minutes. Please shorten your booking.`,
     );
   }
 

@@ -141,3 +141,68 @@ The final decision remains with the human developers.
 
 This document describes a hypothetical background-agent
 workflow. No autonomous cloud agent was executed.
+
+## 14. Technical Enforcement of Security Controls
+
+Following human and AI-assisted code review, the
+following technical safeguards are proposed.
+
+### Sandbox Isolation
+
+- Run the agent in an isolated, non-root container.
+- Mount only the required repository workspace.
+- Do not mount host credentials or personal directories.
+- Enforce a 15-minute execution timeout.
+
+### File Access Controls
+
+- Provide read-only access to application source files.
+- Allow writes only to approved regression test files.
+- Validate the changed-file list before accepting output.
+- Reject changes outside the approved file allowlist.
+
+### Network and Credential Controls
+
+- Disable unrestricted outbound network access.
+- Permit dependency installation only through an approved registry.
+- Disable network access during test execution where possible.
+- Do not expose production credentials or environment secrets.
+- Use short-lived, least-privilege credentials when necessary.
+
+### GitHub Permissions
+
+- Protect the main branch.
+- Prohibit force pushes and direct pushes to main.
+- Restrict agent write access to an isolated feature branch.
+- Require successful checks and independent human approval.
+- Do not grant deployment or automatic merge permissions.
+
+### Audit and Monitoring
+
+- Record executed commands and modified files.
+- Preserve actual test logs and commit references.
+- Stop execution on unauthorized file access or policy violations.
+
+### Enforcement Status
+
+These controls describe the proposed execution
+architecture. They were not deployed or tested
+because this practice uses a hypothetical agent simulation.
+
+## 15. Residual Dependency Security Risks
+
+The AI-assisted review reported:
+
+- Total vulnerable development-related package entries: 20
+- Critical: 3
+- High: 2
+- Moderate: 13
+- Low: 2
+- Production dependency audit: 0 reported vulnerabilities
+
+These results require a separate dependency remediation task.
+
+Forced dependency upgrades are outside the current
+feature scope. Development and CI risks must be reviewed
+and explicitly accepted before the final merge.
+
