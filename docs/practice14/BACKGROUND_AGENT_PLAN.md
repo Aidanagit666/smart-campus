@@ -205,4 +205,3 @@ These results require a separate dependency remediation task.
 Forced dependency upgrades are outside the current
 feature scope. Development and CI risks must be reviewed
 and explicitly accepted before the final merge.
-
